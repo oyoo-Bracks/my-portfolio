@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-6xl px-6 py-24"
+      className="mx-auto max-w-6xl px-6 py-16 md:py-24"
     >
       <div className="grid items-center gap-12 md:grid-cols-2">
 
@@ -32,10 +32,10 @@ export default function About() {
         </div>
 
         {/* Profile and Illustration */}
-        <div className="flex items-center justify-center gap-6">
+        <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center">
 
           {/* Profile Picture */}
-          <div className="relative h-40 w-40 overflow-hidden rounded-2xl border border-stone-700 bg-stone-800">
+          <div className="relative h-32 w-32 overflow-hidden rounded-2xl border border-stone-700 bg-stone-800">
             <Image
               src="/images/profile.jpg"
               alt="Profile photo"

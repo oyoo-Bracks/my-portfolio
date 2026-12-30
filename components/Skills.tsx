@@ -26,7 +26,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-6xl px-6 py-24"
+      className="mx-auto max-w-6xl px-6 py-16 md:py-24"
     >
       <div className="mb-12">
         <p className="mb-3 text-sm font-medium tracking-widest text-stone-400">

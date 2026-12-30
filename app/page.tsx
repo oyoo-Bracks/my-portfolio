@@ -30,17 +30,17 @@ export default function Home() {
           technology.
         </p>
 
-        <div className="mt-8 flex gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
           <a
             href="#projects"
-            className="rounded-lg bg-stone-200 px-6 py-3 font-medium text-gray-950 transition-colors hover:bg-stone-300"
+            className="w-full sm:w-auto rounded-lg bg-stone-200 px-6 py-3 font-medium text-center sm:text-left text-gray-950 transition-colors hover:bg-stone-300"
           >
             View My Work
           </a>
 
           <a
             href="#contact"
-            className="rounded-lg border border-gray-700 px-6 py-3 font-medium text-gray-300 transition-colors hover:border-stone-400 hover:text-white"
+            className="w-full sm:w-auto rounded-lg border border-gray-700 px-6 py-3 font-medium text-center sm:text-left text-gray-300 transition-colors hover:border-stone-400 hover:text-white"
           >
             Contact Me
           </a>

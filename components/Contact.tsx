@@ -36,7 +36,7 @@ const contacts = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="contact" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
       <div className="mb-12">
         <p className="mb-3 text-sm font-medium tracking-widest text-stone-400">
           GET IN TOUCH
@@ -65,7 +65,7 @@ export default function Contact() {
                   : "_blank"
               }
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-xl border border-stone-800 bg-[#302E2A] p-5 transition-all hover:-translate-y-1 hover:border-stone-600"
+              className="group min-w-0 flex items-center gap-4 rounded-xl border border-stone-800 bg-[#302E2A] p-5 transition-all hover:-translate-y-1 hover:border-stone-600"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#242321] text-stone-300 transition-colors group-hover:text-white">
                 <Icon size={22} />
