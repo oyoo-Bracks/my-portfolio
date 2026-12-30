@@ -25,15 +25,15 @@ export default function Projects() {
       className="mx-auto max-w-6xl px-6 py-16 md:py-24"
     >
       <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-stone-400">
+        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
           MY RECENT WORK
         </p>
 
-        <h2 className="text-3xl font-bold text-stone-100 md:text-4xl">
+        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
           Featured Projects
         </h2>
 
-        <p className="mt-4 max-w-xl text-stone-400">
+        <p className="mt-4 max-w-xl text-secondary-text">
           A collection of projects where I explore development,
           automation, and creative problem-solving.
         </p>
@@ -43,23 +43,23 @@ export default function Projects() {
         {projects.map((project) => (
           <article
             key={project.name}
-            className="rounded-2xl border border-stone-800 bg-[#302E2A] p-6 transition-colors hover:border-stone-600"
+            className="rounded-2xl border border-secondary-accent bg-card-bg p-6 transition-colors hover:border-primary-accent"
           >
             <div className="mb-6 flex items-center justify-between">
-              <span className="text-sm text-stone-400">
+              <span className="text-sm text-secondary-text">
                 {project.category}
               </span>
 
-              <span className="rounded-full border border-stone-700 px-3 py-1 text-xs text-stone-300">
+              <span className="rounded-full border border-tertiary-accent px-3 py-1 text-xs text-tertiary-accent">
                 {project.status}
               </span>
             </div>
 
-            <h3 className="mb-3 text-2xl font-semibold text-stone-100">
+            <h3 className="mb-3 text-2xl font-semibold text-primary-text">
               {project.name}
             </h3>
 
-            <p className="mb-6 leading-relaxed text-stone-400">
+            <p className="mb-6 leading-relaxed text-secondary-text">
               {project.description}
             </p>
 
@@ -67,7 +67,7 @@ export default function Projects() {
               {project.technologies.map((technology) => (
                 <span
                   key={technology}
-                  className="rounded-md bg-stone-800 px-3 py-1 text-xs text-stone-300"
+                  className="rounded-md bg-elevated px-3 py-1 text-xs text-secondary-accent border border-secondary-accent"
                 >
                   {technology}
                 </span>

@@ -16,15 +16,15 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="flex items-center justify-between px-8 py-6">
-        <h1 className="text-xl font-bold text-white">
-          Oyoo<span className="text-stone-300">.</span>
+      <nav className="relative flex items-center justify-between px-8 py-6">
+        <h1 className="text-xl font-bold text-primary-text">
+          Oyoo<span className="text-secondary-text">.</span>
         </h1>
 
         <div className="flex items-center gap-4">
           <button
             onClick={() => setIsOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-lg text-stone-300 hover:bg-stone-800/50 transition-colors"
+            className="md:hidden p-2 rounded-lg text-primary-text hover:bg-card-bg transition-colors"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
@@ -33,34 +33,33 @@ export default function Navbar() {
         </div>
 
         {/* Desktop navigation (always visible on md and up) */}
-        <div className="hidden md:flex items-center gap-8 text-sm text-gray-400">
+        <div className="hidden md:flex items-center gap-8 text-sm text-secondary-text">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="transition-colors hover:text-stone-200"
+              className="transition-colors hover:text-primary-accent"
             >
               {link.label}
             </a>
           ))}
         </div>
+        {/* Mobile navigation dropdown */}
+        {isOpen && (
+          <div className="absolute left-0 top-full z-50 flex w-full flex-col border-t border-white/10 bg-card-bg px-8 py-6 text-sm shadow-xl md:hidden">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="flex w-full items-center justify-center px-6 py-3 text-primary-text transition-colors hover:bg-elevated hover:text-primary-accent"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
-
-      {/* Mobile navigation dropdown */}
-      {isOpen && (
-        <div className="md:hidden flex flex-col px-8 pt-6 pb-8 text-sm">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="flex w-full items-center justify-center px-6 py-3 text-stone-300 transition-colors hover:bg-stone-800/50 hover:text-stone-100"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
     </>
   );
 }

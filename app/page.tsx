@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#242321]">
+    <main className="min-h-screen bg-main-bg">
       <Navbar />
 
       {/* Hero Section */}
@@ -15,17 +15,17 @@ export default function Home() {
         id="home"
         className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center"
       >
-        <p className="mb-4 text-sm font-medium tracking-widest text-stone-400">
+        <p className="mb-4 text-sm font-medium tracking-widest text-secondary-text">
           ILLUSTRATOR & DEVELOPER
         </p>
 
-        <h1 className="text-5xl font-bold text-white md:text-7xl">
+        <h1 className="text-5xl font-bold text-primary-text md:text-7xl">
           Creative Mind.
           <br />
-          <span className="text-stone-200">Developer Mindset.</span>
+          <span className="text-primary-accent">Developer Mindset.</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-gray-400">
+        <p className="mt-6 max-w-xl text-secondary-text">
           I create digital experiences by combining creativity, design, and
           technology.
         </p>
@@ -33,14 +33,14 @@ export default function Home() {
         <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
           <a
             href="#projects"
-            className="w-full sm:w-auto rounded-lg bg-stone-200 px-6 py-3 font-medium text-center sm:text-left text-gray-950 transition-colors hover:bg-stone-300"
+            className="w-full sm:w-auto rounded-lg bg-primary-accent px-6 py-3 font-medium text-center sm:text-left text-main-bg transition-colors hover:bg-[#b48476]"
           >
             View My Work
           </a>
 
           <a
             href="#contact"
-            className="w-full sm:w-auto rounded-lg border border-gray-700 px-6 py-3 font-medium text-center sm:text-left text-gray-300 transition-colors hover:border-stone-400 hover:text-white"
+            className="w-full sm:w-auto rounded-lg border border-tertiary-accent px-6 py-3 font-medium text-center sm:text-left text-tertiary-accent bg-main-bg transition-colors hover:bg-tertiary-accent hover:text-main-bg"
           >
             Contact Me
           </a>

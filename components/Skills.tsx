@@ -29,15 +29,15 @@ export default function Skills() {
       className="mx-auto max-w-6xl px-6 py-16 md:py-24"
     >
       <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-stone-400">
+        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
           WHAT I WORK WITH
         </p>
 
-        <h2 className="text-3xl font-bold text-stone-100 md:text-4xl">
+        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
           Skills & Technologies
         </h2>
 
-        <p className="mt-4 max-w-xl text-stone-400">
+        <p className="mt-4 max-w-xl text-secondary-text">
           {`Technologies and tools I've worked with through projects,
           experimentation, and continuous learning.`}
         </p>
@@ -47,9 +47,9 @@ export default function Skills() {
         {skillGroups.map((group) => (
           <div
             key={group.category}
-            className="rounded-2xl border border-stone-800 bg-[#302E2A] p-6"
+            className="rounded-2xl border border-secondary-accent bg-card-bg p-6"
           >
-            <h3 className="mb-5 text-lg font-semibold text-stone-100">
+            <h3 className="mb-5 text-lg font-semibold text-primary-text">
               {group.category}
             </h3>
 
@@ -57,7 +57,7 @@ export default function Skills() {
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-lg border border-stone-700 bg-[#242321] px-4 py-2 text-sm text-stone-300"
+                  className="rounded-lg border border-secondary-accent bg-elevated px-4 py-2 text-sm text-secondary-accent"
                 >
                   {skill}
                 </span>

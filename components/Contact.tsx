@@ -38,15 +38,15 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
       <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-stone-400">
+        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
           GET IN TOUCH
         </p>
 
-        <h2 className="text-3xl font-bold text-stone-100 md:text-4xl">
+        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
           {`Let's Connect`}
         </h2>
 
-        <p className="mt-4 max-w-xl leading-relaxed text-stone-400">
+        <p className="mt-4 max-w-xl leading-relaxed text-secondary-text">
           {`I'm open to opportunities and connections. Feel free to reach out through any of these platforms.`}
         </p>
       </div>
@@ -65,16 +65,16 @@ export default function Contact() {
                   : "_blank"
               }
               rel="noopener noreferrer"
-              className="group min-w-0 flex items-center gap-4 rounded-xl border border-stone-800 bg-[#302E2A] p-5 transition-all hover:-translate-y-1 hover:border-stone-600"
+              className="group min-w-0 flex items-center gap-4 rounded-xl border border-secondary-accent bg-card-bg p-5 transition-all hover:-translate-y-1 hover:border-primary-accent"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#242321] text-stone-300 transition-colors group-hover:text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-main-bg text-primary-accent transition-colors group-hover:text-primary-accent">
                 <Icon size={22} />
               </div>
 
               <div className="min-w-0">
-                <h3 className="font-medium text-stone-100">{contact.label}</h3>
+                <h3 className="font-medium text-primary-text">{contact.label}</h3>
 
-                <p className="truncate text-sm text-stone-400">
+                <p className="truncate text-sm text-secondary-text">
                   {contact.value}
                 </p>
               </div>
