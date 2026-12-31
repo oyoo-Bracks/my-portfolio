@@ -1,4 +1,3 @@
-
 const projects = [
   {
     name: "Boxime",
@@ -16,14 +15,30 @@ const projects = [
     technologies: ["n8n", "Google Sheets", "Gmail", "JavaScript"],
     status: "In Progress",
   },
+
+  {
+    name: "No Framework Budget Tracker",
+    category: "Vanilla JavaScript Web Application",
+    description:
+      "A budget tracking application built using vanilla HTML, CSS, and JavaScript. It allows users to add and manage income and expenses, monitor transactions, and view budget summaries. Features preloaded sample data, with user changes maintained only during the current browser session. Showcases core frontend development skills without relying on JavaScript frameworks.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    status: "Completed",
+  },
+
+  
+  {
+    name: "No Framework Todo List App",
+    category: "Vanilla JavaScript Web Application",
+    description:
+      "A task management application built using vanilla HTML, CSS, and JavaScript. It allows users to create, edit, and delete tasks, mark them as completed, and track their progress. Features sign-in and login functionality, with task data persisted using browser Local Storage. Showcases core frontend development skills without relying on JavaScript frameworks.",
+    technologies: ["HTML", "CSS", "JavaScript", "Local Storage"],
+    status: "Completed",
+  },
 ];
 
 export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-6xl px-6 py-16 md:py-24"
-    >
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
       <div className="mb-12">
         <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
           MY RECENT WORK
@@ -34,8 +49,8 @@ export default function Projects() {
         </h2>
 
         <p className="mt-4 max-w-xl text-secondary-text">
-          A collection of projects where I explore development,
-          automation, and creative problem-solving.
+          A collection of projects where I explore development, automation, and
+          creative problem-solving.
         </p>
       </div>
 
