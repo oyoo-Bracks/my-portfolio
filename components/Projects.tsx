@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const projects = [
   {
     name: "Boxime",
@@ -6,6 +8,7 @@ const projects = [
       "An anime watchlist application where users can discover anime, manage their watchlists, and keep track of their viewing progress.",
     technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL"],
     status: "Completed",
+    href: "/projects/boxime",
   },
   {
     name: "LeadFlow",
@@ -13,9 +16,9 @@ const projects = [
     description:
       "An automated lead management workflow that handles incoming inquiries, tracks returning leads, and sends follow-up emails.",
     technologies: ["n8n", "Google Sheets", "Gmail", "JavaScript"],
-    status: "In Progress",
+    status: "Completed",
+    href: "/projects/leadflow",
   },
-
   {
     name: "No Framework Budget Tracker",
     category: "Vanilla JavaScript Web Application",
@@ -24,8 +27,6 @@ const projects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     status: "Completed",
   },
-
-  
   {
     name: "No Framework Todo List App",
     category: "Vanilla JavaScript Web Application",
@@ -55,41 +56,63 @@ export default function Projects() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <article
-            key={project.name}
-            className="rounded-2xl border border-secondary-accent bg-card-bg p-6 transition-colors hover:border-primary-accent"
-          >
-            <div className="mb-6 flex items-center justify-between">
-              <span className="text-sm text-secondary-text">
-                {project.category}
-              </span>
-
-              <span className="rounded-full border border-tertiary-accent px-3 py-1 text-xs text-tertiary-accent">
-                {project.status}
-              </span>
-            </div>
-
-            <h3 className="mb-3 text-2xl font-semibold text-primary-text">
-              {project.name}
-            </h3>
-
-            <p className="mb-6 leading-relaxed text-secondary-text">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((technology) => (
-                <span
-                  key={technology}
-                  className="rounded-md bg-elevated px-3 py-1 text-xs text-secondary-accent border border-secondary-accent"
-                >
-                  {technology}
+        {projects.map((project) => {
+          const card = (
+            <article
+              className={`h-full rounded-2xl border border-secondary-accent bg-card-bg p-6 transition-all duration-300 hover:border-primary-accent ${
+                project.href ? "cursor-pointer hover:-translate-y-1" : ""
+              }`}
+            >
+              <div className="mb-6 flex items-center justify-between gap-3">
+                <span className="text-sm text-secondary-text">
+                  {project.category}
                 </span>
-              ))}
-            </div>
-          </article>
-        ))}
+
+                <span className="shrink-0 rounded-full border border-tertiary-accent px-3 py-1 text-xs text-tertiary-accent">
+                  {project.status}
+                </span>
+              </div>
+
+              <h3 className="mb-3 text-2xl font-semibold text-primary-text">
+                {project.name}
+              </h3>
+
+              <p className="mb-6 leading-relaxed text-secondary-text">
+                {project.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
+                  <span
+                    key={technology}
+                    className="rounded-md border border-secondary-accent bg-elevated px-3 py-1 text-xs text-secondary-accent"
+                  >
+                    {technology}
+                  </span>
+                ))}
+              </div>
+
+              {project.href && (
+                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-primary-accent">
+                  View Project Details
+                  <span aria-hidden="true">→</span>
+                </div>
+              )}
+            </article>
+          );
+
+          return project.href ? (
+            <Link
+              key={project.name}
+              href={project.href}
+              className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accent"
+            >
+              {card}
+            </Link>
+          ) : (
+            <div key={project.name}>{card}</div>
+          );
+        })}
       </div>
     </section>
   );

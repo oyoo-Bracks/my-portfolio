@@ -1,59 +1,128 @@
-@import "tailwindcss";
+ @import "tailwindcss";
 
-:root {
-  --background: #292A28;
-  --foreground: #E2DCD1;
+/* ========================================
+   THEME 1 — PRIMARY
+   ======================================== */
+
+:root,
+html[data-theme="primary"] {
+  color-scheme: dark;
+
+  /* Main colors */
+  --main-bg: #0F1C38;
+  --card-bg: #0B4352;
+  --elevated: #155563;
+
+  /* Accent colors */
+  --primary-accent: #157A7A;
+  --secondary-accent: #FA932C;
+
+  /* Text colors */
+  --primary-text: #F2F5F4;
+  --secondary-text: #B8C8CB;
+
+  /* Supporting colors */
+  --tertiary-accent: #6FA6A5;
+  --border-color: #285363;
+  --muted-bg: #152B46;
+
+  /* Scrollbar */
+  --scrollbar-track: #0F1C38;
+  --scrollbar-thumb: #157A7A;
+  --scrollbar-hover: #FA932C;
 }
 
+/* ========================================
+   THEME 2 — ALTERNATIVE
+   ======================================== */
+
+html[data-theme="alternative"] {
+  color-scheme: dark;
+
+  /* Main colors */
+  --main-bg: #202734;
+  --card-bg: #36415A;
+  --elevated: #46536B;
+
+  /* Accent colors */
+  --primary-accent: #B7D894;
+  --secondary-accent: #E0F8C7;
+
+  /* Text colors */
+  --primary-text: #F1F5EB;
+  --secondary-text: #d6e0cc;
+
+  /* Supporting colors */
+  --tertiary-accent: #9DAF89;
+  --border-color: #536078;
+  --muted-bg: #293548;
+
+  /* Scrollbar */
+  --scrollbar-track: #202734;
+  --scrollbar-thumb: #B7D894;
+  --scrollbar-hover: #E0F8C7;
+}
+
+/* ========================================
+   TAILWIND CSS V4 COLOR MAPPING
+   ======================================== */
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-main-bg: #292A28;
-  --color-card-bg: #393A35;
-  --color-elevated: #45463F;
-  --color-primary-text: #E2DCD1;
-  --color-secondary-text: #B9B2A7;
-  --color-primary-accent: #C39789;
-  --color-secondary-accent: #A5AA98;
-  --color-tertiary-accent: #A5ADB2;
+  --color-background: var(--main-bg);
+  --color-foreground: var(--primary-text);
+
+  --color-main-bg: var(--main-bg);
+  --color-card-bg: var(--card-bg);
+  --color-elevated: var(--elevated);
+
+  --color-primary-text: var(--primary-text);
+  --color-secondary-text: var(--secondary-text);
+
+  --color-primary-accent: var(--primary-accent);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-tertiary-accent: var(--tertiary-accent);
+
+  --color-border-color: var(--border-color);
+  --color-muted-bg: var(--muted-bg);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #292A28;
-    --foreground: #E2DCD1;
-  }
-}
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--main-bg);
+  color: var(--primary-text);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Custom Scrollbar */
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #292A28;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #A5AA98;
+  background: var(--scrollbar-thumb);
   border-radius: 10px;
-  border: 2px solid #292A28;
+  border: 2px solid var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C39789;
+  background: var(--scrollbar-hover);
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #A5AA98 #292A28;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }

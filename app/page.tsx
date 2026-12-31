@@ -1,3 +1,4 @@
+
 import Navbar from "@/components/Navbar";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
@@ -13,39 +14,55 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="home"
-        className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center"
+        className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center"
       >
-        <p className="mb-4 text-sm font-medium tracking-widest text-secondary-text">
-          ILLUSTRATOR & DEVELOPER
-        </p>
+        {/* Decorative Background Elements */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-accent/10 blur-[100px]" />
 
-        <h1 className="text-5xl font-bold text-primary-text md:text-7xl">
-          Creative Mind.
-          <br />
-          <span className="text-primary-accent">Developer Mindset.</span>
-        </h1>
+        <div className="relative z-10">
+          <p className="mb-5 text-sm font-semibold tracking-[0.25em] text-primary-accent">
+            COMPUTER ENGINEERING TECHNOLOGY GRADUATE
+          </p>
 
-        <p className="mt-6 max-w-xl text-secondary-text">
-          I create digital experiences by combining creativity, design, and
-          technology.
-        </p>
+          <h1 className="text-5xl font-bold leading-tight tracking-tight text-primary-text sm:text-6xl md:text-7xl">
+            Building Ideas
+            <br />
+            Into{" "}
+            <span className="text-primary-accent">
+              Digital Experiences.
+            </span>
+          </h1>
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-          <a
-            href="#projects"
-            className="w-full sm:w-auto rounded-lg bg-primary-accent px-6 py-3 font-medium text-center sm:text-left text-main-bg transition-colors hover:bg-[#b48476]"
-          >
-            View My Work
-          </a>
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-secondary-text md:text-lg">
+            I build web applications, explore new technologies, and
+            turn ideas into functional digital solutions through
+            development and creativity.
+          </p>
 
-          <a
-            href="#contact"
-            className="w-full sm:w-auto rounded-lg border border-tertiary-accent px-6 py-3 font-medium text-center sm:text-left text-tertiary-accent bg-main-bg transition-colors hover:bg-tertiary-accent hover:text-main-bg"
-          >
-            Contact Me
-          </a>
+          <div className="mt-10 flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
+            <a
+              href="#projects"
+              className="w-full rounded-lg bg-primary-accent px-7 py-3.5 text-center font-semibold text-main-bg transition-all duration-300 hover:-translate-y-1 hover:brightness-110 sm:w-auto"
+            >
+              Explore My Projects
+            </a>
+
+            <a
+              href="#contact"
+              className="w-full rounded-lg border border-tertiary-accent px-7 py-3.5 text-center font-semibold text-tertiary-accent transition-all duration-300 hover:-translate-y-1 hover:bg-tertiary-accent hover:text-main-bg sm:w-auto"
+            >
+              Get In Touch
+            </a>
+          </div>
+
+          <div className="mt-16 flex items-center justify-center gap-3 text-xs tracking-widest text-secondary-text">
+            <span className="h-px w-8 bg-tertiary-accent/60" />
+            SCROLL TO EXPLORE
+            <span className="h-px w-8 bg-tertiary-accent/60" />
+          </div>
         </div>
       </section>
+
       <About />
       <Projects />
       <Skills />

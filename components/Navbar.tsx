@@ -17,7 +17,7 @@ export default function Navbar() {
   return (
     <>
       <nav className="relative flex items-center justify-between px-8 py-6">
-        <h1 className="text-xl font-bold text-primary-text">
+        <h1 className="site-brand text-xl font-bold text-primary-text">
           Oyoo<span className="text-secondary-text">.</span>
         </h1>
 
