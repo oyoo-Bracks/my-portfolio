@@ -1,5 +1,6 @@
-import Image from "next/image";
+
 import Link from "next/link";
+import ScreenshotCarousel from "./ScreenshotCarousel";
 
 const projectUrl = "https://boxime-anime-api-search-app.onrender.com";
 
@@ -11,39 +12,6 @@ const technologies = [
   "Express.js",
   "PostgreSQL",
   "AniList GraphQL API",
-];
-
-const screenshots = [
-  {
-    src: "/images/boxime/home.png",
-    title: "Home Page",
-    caption:
-      "The main interface for exploring anime and navigating the application.",
-  },
-  {
-    src: "/images/boxime/home2.png",
-    title: "Home - Search and Filter",
-    caption:
-      "Browse and discover anime using information retrieved from the AniList GraphQL API.",
-  },
-  {
-    src: "/images/boxime/watchlistPage.png",
-    title: "Watchlist Page",
-    caption:
-      "Watchlist page where users can view and manage their saved anime lists.",
-  },
-  {
-    src: "/images/boxime/watchlistPageAnilistMode.png",
-    title: "Watchlist Page - AniList Mode",
-    caption:
-      "Anilist Mode of the watchlist page where users can search and add anime to their watchlists.",
-  },
-  {
-    src: "/images/boxime/modal.png",
-    title: "Adding Anime to Watchlist",
-    caption:
-      "Modal for adding anime to the user's watchlist.",
-  },
 ];
 
 const features = [
@@ -87,26 +55,26 @@ const features = [
 
 const architecture = [
   {
-    title: "Frontend",
-    technology: "React + TypeScript",
+    name: "React + TypeScript",
+    role: "Frontend",
     description:
       "Handles the user interface, navigation, and interactions with the application.",
   },
   {
-    title: "Backend",
-    technology: "Node.js + Express.js",
+    name: "Node.js + Express.js",
+    role: "Backend",
     description:
       "Handles authentication, application logic, and protected operations involving user data.",
   },
   {
-    title: "Database",
-    technology: "PostgreSQL",
+    name: "PostgreSQL",
+    role: "Database",
     description:
       "Stores user accounts, watchlists, favorites, custom ordering, ratings, and reviews.",
   },
   {
-    title: "External API",
-    technology: "AniList GraphQL API",
+    name: "AniList GraphQL API",
+    role: "External API",
     description:
       "Provides anime metadata and discovery capabilities. AniList IDs are used as external identifiers in Boxime.",
   },
@@ -132,28 +100,28 @@ const technicalHighlights = [
 
 export default function BoximePage() {
   return (
-    <main className="min-h-screen bg-main-bg px-6 py-12 text-primary-text md:py-16">
+    <main className="min-h-screen bg-main-bg px-6 py-16 text-primary-text">
       <div className="mx-auto max-w-6xl">
         {/* Back Navigation */}
         <Link
           href="/#projects"
-          className="mb-12 inline-flex items-center gap-2 text-sm text-secondary-text transition-colors hover:text-primary-accent"
+          className="mb-10 inline-flex items-center gap-2 text-sm text-secondary-text transition-colors hover:text-primary-accent"
         >
           <span aria-hidden="true">←</span>
           Back to Projects
         </Link>
 
-        {/* Project Introduction */}
-        <section className="mb-16 md:mb-20">
-          <p className="mb-4 text-sm font-semibold tracking-[0.2em] text-primary-accent">
+        {/* Project Header */}
+        <header className="mb-16">
+          <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-primary-accent">
             FULL-STACK WEB APPLICATION
           </p>
 
-          <h1 className="mb-6 text-5xl font-bold tracking-tight md:text-7xl">
-            Boxime<span className="text-primary-accent">.</span>
-          </h1>
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <h1 className="text-4xl font-bold md:text-6xl">Boxime</h1>
+          </div>
 
-          <p className="max-w-3xl text-lg leading-relaxed text-secondary-text md:text-xl">
+          <p className="max-w-3xl text-lg leading-relaxed text-secondary-text">
             An anime discovery and tracking application that combines
             AniList&apos;s anime database with a personal system for managing
             watchlists, favorites, ratings, and reviews.
@@ -164,14 +132,14 @@ export default function BoximePage() {
             {technologies.map((technology) => (
               <span
                 key={technology}
-                className="rounded-full border border-border-color bg-card-bg px-4 py-2 text-sm text-secondary-text"
+                className="rounded-md border border-secondary-accent bg-elevated px-3 py-1.5 text-sm text-secondary-accent"
               >
                 {technology}
               </span>
             ))}
           </div>
 
-          {/* Live Website Button */}
+          {/* Live Website */}
           <div className="mt-8">
             <a
               href={projectUrl}
@@ -183,78 +151,26 @@ export default function BoximePage() {
               <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </section>
-
-        {/* Screenshot Gallery */}
-        <section className="mb-20">
-          <div className="mb-8">
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
-              APPLICATION PREVIEW
-            </p>
-
-            <h2 className="text-3xl font-bold md:text-4xl">Screenshots</h2>
-
-            <p className="mt-3 max-w-2xl leading-relaxed text-secondary-text">
-              A closer look at the interface and different parts of Boxime.
-            </p>
-          </div>
-
-          <div className="grid gap-8">
-            {screenshots.map((screenshot, index) => (
-              <article key={screenshot.src}>
-                <div className="relative aspect-video overflow-hidden rounded-2xl border border-border-color bg-card-bg">
-                  <Image
-                    src={screenshot.src}
-                    alt={screenshot.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 1152px"
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-lg font-semibold">
-                      {screenshot.title}
-                    </h3>
-
-                    <p className="mt-1 max-w-2xl text-sm leading-relaxed text-secondary-text">
-                      {screenshot.caption}
-                    </p>
-                  </div>
-
-                  <span className="text-sm font-medium text-primary-accent">
-                    {String(index + 1).padStart(2, "0")} /{" "}
-                    {String(screenshots.length).padStart(2, "0")}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        </header>
 
         {/* Project Overview */}
-        <section className="mb-20 grid gap-8 md:grid-cols-[1fr_2fr]">
-          <div>
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
-              THE IDEA
-            </p>
+        <section className="mb-20">
+          <h2 className="mb-5 text-2xl font-bold md:text-3xl">
+            Project Overview
+          </h2>
 
-            <h2 className="text-3xl font-bold md:text-4xl">Project Overview</h2>
-          </div>
-
-          <div className="space-y-5 leading-relaxed text-secondary-text">
+          <div className="max-w-4xl space-y-4 leading-relaxed text-secondary-text">
             <p>
               Boxime is a full-stack anime discovery and tracking application
-              built to bring anime information and personal watchlist management
-              together in one place.
+              built to bring anime information and personal watchlist
+              management together in one place.
             </p>
 
             <p>
               The application integrates with the AniList GraphQL API to
               retrieve anime information. Rather than relying on AniList to
-              manage personal lists, Boxime maintains its own user data using a
-              PostgreSQL database.
+              manage personal lists, Boxime maintains its own user data using
+              a PostgreSQL database.
             </p>
 
             <p>
@@ -265,14 +181,35 @@ export default function BoximePage() {
           </div>
         </section>
 
-        {/* Features */}
+        {/* Application Screenshots */}
+        <section className="mb-20">
+          <div className="mb-8">
+            <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
+              PROJECT PREVIEW
+            </p>
+
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Application Screenshots
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-secondary-text">
+              A closer look at the Boxime interface and its different features.
+            </p>
+          </div>
+
+          <ScreenshotCarousel />
+        </section>
+
+        {/* Key Features */}
         <section className="mb-20">
           <div className="mb-10">
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
+            <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
               APPLICATION CAPABILITIES
             </p>
 
-            <h2 className="text-3xl font-bold md:text-4xl">Key Features</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Key Features
+            </h2>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -285,7 +222,9 @@ export default function BoximePage() {
                   {feature.number}
                 </span>
 
-                <h3 className="mb-3 text-xl font-semibold">{feature.title}</h3>
+                <h3 className="mb-3 text-xl font-semibold">
+                  {feature.title}
+                </h3>
 
                 <p className="text-sm leading-relaxed text-secondary-text">
                   {feature.description}
@@ -298,33 +237,26 @@ export default function BoximePage() {
         {/* Technical Architecture */}
         <section className="mb-20">
           <div className="mb-10">
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
-              UNDER THE HOOD
+            <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
+              TOOLS & TECHNOLOGIES
             </p>
 
-            <h2 className="text-3xl font-bold md:text-4xl">
+            <h2 className="text-2xl font-bold md:text-3xl">
               Technical Architecture
             </h2>
-
-            <p className="mt-4 max-w-2xl leading-relaxed text-secondary-text">
-              Boxime separates its frontend, backend, database, and external
-              anime data source to keep application responsibilities organized.
-            </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {architecture.map((item, index) => (
+          <div className="grid gap-5 md:grid-cols-2">
+            {architecture.map((item) => (
               <article
-                key={item.title}
+                key={item.name}
                 className="rounded-2xl border border-border-color bg-card-bg p-6"
               >
-                <span className="mb-4 block text-xs font-semibold tracking-widest text-primary-accent">
-                  0{index + 1} / {item.title.toUpperCase()}
-                </span>
+                <h3 className="mb-2 text-xl font-semibold">{item.name}</h3>
 
-                <h3 className="mb-2 text-xl font-semibold">
-                  {item.technology}
-                </h3>
+                <p className="mb-4 text-sm font-medium text-primary-accent">
+                  {item.role}
+                </p>
 
                 <p className="text-sm leading-relaxed text-secondary-text">
                   {item.description}
@@ -334,20 +266,49 @@ export default function BoximePage() {
           </div>
         </section>
 
+        {/* Technical Highlights */}
+        <section className="mb-20">
+          <div className="mb-8">
+            <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
+              DEVELOPMENT DETAILS
+            </p>
+
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Technical Highlights
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {technicalHighlights.map((item) => (
+              <div key={item.title}>
+                <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
+
+                <p className="leading-relaxed text-secondary-text">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Deployment */}
         <section className="mb-20">
           <div className="mb-8">
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
+            <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
               LIVE APPLICATION
             </p>
 
-            <h2 className="text-3xl font-bold md:text-4xl">Deployment</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Deployment
+            </h2>
           </div>
 
           <div className="rounded-2xl border border-border-color bg-card-bg p-6 md:p-8">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="mb-2 text-xl font-semibold">Hosted on Render</h3>
+                <h3 className="mb-2 text-xl font-semibold">
+                  Hosted on Render
+                </h3>
 
                 <p className="max-w-xl leading-relaxed text-secondary-text">
                   Boxime is deployed and accessible through its live website
@@ -372,38 +333,9 @@ export default function BoximePage() {
           </div>
         </section>
 
-        {/* Technical Highlights */}
-        <section className="mb-20 grid gap-8 md:grid-cols-[1fr_2fr]">
-          <div>
-            <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
-              WHAT MAKES IT INTERESTING
-            </p>
-
-            <h2 className="text-3xl font-bold md:text-4xl">
-              Technical Highlights
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {technicalHighlights.map((item) => (
-              <div key={item.title}>
-                <h3 className="mb-2 text-lg font-semibold">{item.title}</h3>
-
-                <p className="leading-relaxed text-secondary-text">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Learning Outcomes */}
-        <section className="rounded-2xl border border-border-color bg-card-bg p-8 md:p-12">
-          <p className="mb-3 text-sm font-semibold tracking-widest text-primary-accent">
-            REFLECTION
-          </p>
-
-          <h2 className="mb-5 text-3xl font-bold md:text-4xl">
+        <section className="mb-20 rounded-2xl border border-border-color bg-card-bg p-6 md:p-8">
+          <h2 className="mb-5 text-2xl font-bold">
             What I Learned
           </h2>
 
@@ -418,23 +350,15 @@ export default function BoximePage() {
           </p>
         </section>
 
-        {/* Bottom Navigation */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
+        {/* Back to Projects */}
+        <div className="border-t border-border-color pt-8">
           <Link
             href="/#projects"
             className="inline-flex items-center gap-2 font-medium text-primary-accent transition-colors hover:text-secondary-accent"
           >
-            ← Back to all projects
+            <span aria-hidden="true">←</span>
+            Back to All Projects
           </Link>
-
-          <a
-            href={projectUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-medium text-primary-accent transition-colors hover:text-secondary-accent"
-          >
-            Visit Live Website ↗
-          </a>
         </div>
       </div>
     </main>

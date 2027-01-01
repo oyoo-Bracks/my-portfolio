@@ -1,6 +1,5 @@
-
-import Image from "next/image";
 import Link from "next/link";
+import ScreenshotCarousel from "./ScreenshotCarousel";
 
 const technologies = [
   "n8n",
@@ -8,33 +7,6 @@ const technologies = [
   "Gmail",
   "JavaScript",
   "Webhooks",
-];
-
-const screenshots = [
-  {
-    src: "/images/leadflow/lead-intake.png",
-    title: "Lead Intake Workflow",
-    caption:
-      "Receives incoming inquiries, processes lead information, and stores records in Google Sheets.",
-  },
-  {
-    src: "/images/leadflow/returning-leads.png",
-    title: "Returning Lead Processing",
-    caption:
-      "Identifies existing leads and updates their records when new inquiries arrive.",
-  },
-  {
-    src: "/images/leadflow/follow-up.png",
-    title: "Automated Follow-up Workflow",
-    caption:
-      "Checks lead records and handles scheduled follow-up emails.",
-  },
-  {
-    src: "/images/leadflow/error-handling.png",
-    title: "Error Handling Workflow",
-    caption:
-      "A separate workflow developed to handle and monitor automation errors.",
-  },
 ];
 
 const workflows = [
@@ -103,7 +75,7 @@ const highlights = [
   "Budget-based lead prioritization",
   "Returning-lead identification",
   "Automated email communication",
-  "Google Sheets record management", 
+  "Google Sheets record management",
   "Scheduled follow-up processing",
   "Conditional workflow logic",
   "Error-handling workflow development",
@@ -129,16 +101,13 @@ export default function LeadFlowPage() {
           </p>
 
           <div className="mb-5 flex flex-wrap items-center gap-3">
-            <h1 className="text-4xl font-bold md:text-6xl">
-              LeadFlow
-            </h1>
+            <h1 className="text-4xl font-bold md:text-6xl">LeadFlow</h1>
           </div>
 
           <p className="max-w-3xl text-lg leading-relaxed text-secondary-text">
-            An automated lead management workflow designed to
-            organize incoming inquiries, track returning leads,
-            prioritize potential customers, and handle email
-            follow-ups using connected automation tools.
+            An automated lead management workflow designed to organize incoming
+            inquiries, track returning leads, prioritize potential customers,
+            and handle email follow-ups using connected automation tools.
           </p>
 
           {/* Technologies */}
@@ -162,31 +131,28 @@ export default function LeadFlowPage() {
 
           <div className="max-w-4xl space-y-4 leading-relaxed text-secondary-text">
             <p>
-              LeadFlow is a workflow automation project built with
-              n8n, Google Sheets, and Gmail. Its purpose is to
-              reduce repetitive lead management tasks by connecting
-              inquiry collection, lead organization, and email
-              communication into automated workflows.
+              LeadFlow is a workflow automation project built with n8n, Google
+              Sheets, and Gmail. Its purpose is to reduce repetitive lead
+              management tasks by connecting inquiry collection, lead
+              organization, and email communication into automated workflows.
             </p>
 
             <p>
-              Instead of building a separate CRM dashboard, the
-              project uses Google Sheets as its lead management
-              interface, while n8n handles the automation behind
-              the scenes.
+              Instead of building a separate CRM dashboard, the project uses
+              Google Sheets as its lead management interface, while n8n handles
+              the automation behind the scenes.
             </p>
 
             <p>
-              The project also explores conditional logic,
-              returning-lead detection, scheduled processes, and
-              error handling.
+              The project also explores conditional logic, returning-lead
+              detection, scheduled processes, and error handling.
             </p>
           </div>
         </section>
 
         {/* Workflow Screenshots */}
         <section className="mb-20">
-          <div className="mb-10">
+          <div className="mb-8">
             <p className="mb-3 text-sm font-medium tracking-widest text-primary-accent">
               PROJECT PREVIEW
             </p>
@@ -196,34 +162,12 @@ export default function LeadFlowPage() {
             </h2>
 
             <p className="mt-4 max-w-2xl text-secondary-text">
-              A closer look at the automation workflows built using
-              n8n and their connected services.
+              A closer look at the LeadFlow application and its automation
+              workflows.
             </p>
           </div>
 
-          <div className="grid gap-10">
-            {screenshots.map((screenshot) => (
-              <article key={screenshot.title}>
-                <div className="relative min-h-75 overflow-hidden rounded-2xl border border-border-color bg-card-bg md:min-h-125">
-                  <Image
-                    src={screenshot.src}
-                    alt={screenshot.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 1152px"
-                    className="object-contain"
-                  />
-                </div>
-
-                <h3 className="mt-4 text-lg font-semibold text-primary-text">
-                  {screenshot.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-secondary-text">
-                  {screenshot.caption}
-                </p>
-              </article>
-            ))}
-          </div>
+          <ScreenshotCarousel />
         </section>
 
         {/* Automation Workflows */}
@@ -290,9 +234,7 @@ export default function LeadFlowPage() {
                 key={item.name}
                 className="rounded-2xl border border-border-color bg-card-bg p-6"
               >
-                <h3 className="mb-2 text-xl font-semibold">
-                  {item.name}
-                </h3>
+                <h3 className="mb-2 text-xl font-semibold">{item.name}</h3>
 
                 <p className="mb-4 text-sm font-medium text-primary-accent">
                   {item.role}
@@ -330,9 +272,7 @@ export default function LeadFlowPage() {
 
         {/* Learning Outcomes */}
         <section className="mb-20 rounded-2xl border border-border-color bg-card-bg p-6 md:p-8">
-          <h2 className="mb-5 text-2xl font-bold">
-            {`What I'm Learning`}
-          </h2>
+          <h2 className="mb-5 text-2xl font-bold">{`What I'm Learning`}</h2>
 
           <p className="max-w-3xl leading-relaxed text-secondary-text">
             {`Through LeadFlow, I'm gaining practical experience
