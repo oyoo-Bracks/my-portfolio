@@ -9,50 +9,68 @@ const screenshots = [
     src: "/images/todo-list/home.png",
     title: "Main Task Dashboard",
     caption: "The main interface for viewing and managing personal tasks.",
+    width: 1872,
+    height: 968,
   },
   {
     src: "/images/todo-list/adding-task.png",
     title: "Adding a Task",
     caption: "Create new tasks and add them to the task list.",
+    width: 1876,
+    height: 968,
   },
   {
     src: "/images/todo-list/edit-task.png",
     title: "Editing a Task",
     caption: "Modify existing tasks to keep task information up to date.",
+    width: 1873,
+    height: 970,
   },
   {
     src: "/images/todo-list/filtering1.png",
     title: "Completed Tasks",
     caption: "View tasks that have been marked as completed.",
+    width: 1870,
+    height: 969,
   },
   {
     src: "/images/todo-list/filtering2.png",
     title: "Incomplete Tasks",
     caption: "View tasks that are yet to be completed.",
+    width: 1874,
+    height: 971,
   },
   {
     src: "/images/todo-list/sorting2.png",
     title: "Task Sorting (Oldest to Newest)",
     caption:
       "Sort tasks from oldest to newest or newest to oldest based on their creation date.",
+    width: 1874,
+    height: 968,
   },
   {
     src: "/images/todo-list/sorting1.png",
     title: "Task Sorting (Newest to Oldest)",
     caption:
       "Sort tasks from newest to oldest or oldest to newest based on their creation date.",
+    width: 1871,
+    height: 970,
   },
   {
     src: "/images/todo-list/login.png",
     title: "Login Page",
     caption:
       "The login interface where registered users can access their task lists.",
+    width: 1876,
+    height: 966,
   },
   {
     src: "/images/todo-list/signup.png",
     title: "Sign Up Page",
     caption:
       "New users can create an account by providing their display name, username, email, and password.",
+    width: 1874,
+    height: 969,
   },
 ];
 
@@ -94,12 +112,13 @@ export default function ScreenshotCarousel() {
 
   return (
     <>
-      <div className="w-full">
-        <div className="relative overflow-hidden rounded-2xl border border-border-color bg-card-bg">
+      <div className="screenshot-carousel w-full">
+        <div className="screenshot-carousel-preview-frame relative overflow-hidden rounded-2xl border border-border-color bg-card-bg">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="relative block aspect-video w-full cursor-zoom-in"
+            style={{ aspectRatio: currentScreenshot.width / currentScreenshot.height }}
+            className="screenshot-carousel-preview-trigger relative block w-full cursor-zoom-in"
             aria-label={`View ${currentScreenshot.title} fullscreen`}
           >
             <Image
@@ -108,7 +127,7 @@ export default function ScreenshotCarousel() {
               fill
               priority
               sizes="(max-width: 768px) 100vw, 1200px"
-              className="object-cover"
+              className="screenshot-carousel-preview-image object-contain"
             />
           </button>
 
@@ -117,7 +136,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={showPrevious}
             aria-label="Previous screenshot"
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
+            className="screenshot-carousel-previous-button absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -127,7 +146,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={showNext}
             aria-label="Next screenshot"
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
+            className="screenshot-carousel-next-button absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
           >
             <span aria-hidden="true">›</span>
           </button>
@@ -171,7 +190,7 @@ export default function ScreenshotCarousel() {
       {/* Fullscreen Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md md:p-8"
+          className="screenshot-viewer-overlay fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 p-4 backdrop-blur-md md:p-8"
           onClick={() => setIsModalOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -181,22 +200,23 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={() => setIsModalOpen(false)}
             aria-label="Close fullscreen viewer"
-            className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
+            className="screenshot-viewer-close-button absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
           >
             ×
           </button>
 
           <div
-            className="relative flex h-full w-full max-w-7xl flex-col items-center justify-center"
+            className="screenshot-viewer-content relative flex h-full w-full max-w-7xl flex-col items-center justify-center"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative h-[75vh] w-full">
+            <div className="screenshot-viewer-image-frame relative flex h-[75vh] w-full items-center justify-center overflow-hidden rounded-xl">
               <Image
                 src={currentScreenshot.src}
                 alt={currentScreenshot.title}
-                fill
+                width={currentScreenshot.width}
+                height={currentScreenshot.height}
                 sizes="100vw"
-                className="object-contain"
+                className="screenshot-viewer-image h-auto max-h-full w-auto max-w-full object-contain"
               />
             </div>
 

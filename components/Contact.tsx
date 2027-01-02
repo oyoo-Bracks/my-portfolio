@@ -16,7 +16,7 @@ const contacts = [
   },
   {
     label: "GitHub",
-    value: "github.com/oyoo-Bracks",
+    value: "Lacerna's GitHub profile",
     href: "https://github.com/oyoo-Bracks",
     icon: FaGithub,
   },
@@ -28,7 +28,7 @@ const contacts = [
   },
   {
     label: "Personal Website",
-    value: "oyooillust.carrd.co",
+    value: "Lacerna on Carrd",
     href: "https://oyooillust.carrd.co",
     icon: Globe,
   },
@@ -36,22 +36,21 @@ const contacts = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
-          GET IN TOUCH
-        </p>
-
-        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
+    <section
+      id="contact"
+      className="mx-auto max-w-6xl border-t border-border-color px-6 py-20 md:py-28"
+    >
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold tracking-tight text-primary-text md:text-4xl">
           {`Let's Connect`}
         </h2>
 
-        <p className="mt-4 max-w-xl leading-relaxed text-secondary-text">
+        <p className="mt-4 max-w-2xl leading-relaxed text-secondary-text">
           {`I'm open to opportunities and connections. Feel free to reach out through any of these platforms.`}
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid border-t border-border-color sm:grid-cols-2 sm:gap-x-10">
         {contacts.map((contact) => {
           const Icon = contact.icon;
 
@@ -65,19 +64,31 @@ export default function Contact() {
                   : "_blank"
               }
               rel="noopener noreferrer"
-              className="group min-w-0 flex items-center gap-4 rounded-xl border border-secondary-accent bg-card-bg p-5 transition-all hover:-translate-y-1 hover:border-primary-accent"
+              className="group flex min-w-0 items-center justify-between gap-4 rounded-xl border-b border-border-color px-3 py-5 transition-colors hover:bg-card-bg"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-main-bg text-primary-accent transition-colors group-hover:text-primary-accent">
-                <Icon size={22} />
+              <div className="flex min-w-0 items-center gap-4">
+                <Icon
+                  aria-hidden="true"
+                  size={20}
+                  className="shrink-0 text-primary-accent"
+                />
+                <div className="min-w-0">
+                  <h3 className="font-medium text-primary-text">
+                    {contact.label}
+                  </h3>
+
+                  <p className="truncate text-sm text-secondary-text">
+                    {contact.value}
+                  </p>
+                </div>
               </div>
 
-              <div className="min-w-0">
-                <h3 className="font-medium text-primary-text">{contact.label}</h3>
-
-                <p className="truncate text-sm text-secondary-text">
-                  {contact.value}
-                </p>
-              </div>
+              <span
+                aria-hidden="true"
+                className="shrink-0 text-primary-accent transition-transform group-hover:translate-x-1"
+              >
+                ↗
+              </span>
             </a>
           );
         })}

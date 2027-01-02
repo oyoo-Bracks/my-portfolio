@@ -15,51 +15,57 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <>
-      <nav className="relative flex items-center justify-between px-8 py-6">
-        <h1 className="site-brand text-xl font-bold text-primary-text">
-          Oyoo<span className="text-secondary-text">.</span>
-        </h1>
+    <nav
+      aria-label="Primary navigation"
+      className="relative mx-auto flex w-full max-w-6xl items-center justify-between border-b border-border-color px-6 py-5"
+    >
+      <a
+        href="#home"
+        className="site-brand text-xl font-bold text-primary-text"
+      >
+        Lacerna<span className="text-primary-accent">.</span>
+      </a>
 
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-lg text-primary-text hover:bg-card-bg transition-colors"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
+      <div className="ml-auto hidden items-center gap-8 text-sm text-secondary-text md:flex">
+        {navLinks.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            className="transition-colors hover:text-primary-accent"
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+            {link.label}
+          </a>
+        ))}
+      </div>
 
-        {/* Desktop navigation (always visible on md and up) */}
-        <div className="hidden md:flex items-center gap-8 text-sm text-secondary-text">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="ml-auto rounded-md p-2 text-primary-text transition-colors hover:bg-card-bg md:hidden"
+        aria-label="Toggle menu"
+        aria-expanded={isOpen}
+        aria-controls="mobile-navigation"
+      >
+        {isOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
+
+      {isOpen && (
+        <div
+          id="mobile-navigation"
+          className="absolute left-6 right-6 top-full z-50 flex flex-col rounded-b-xl border-t border-border-color bg-card-bg py-3 text-sm shadow-xl md:hidden"
+        >
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="transition-colors hover:text-primary-accent"
+              onClick={() => setIsOpen(false)}
+              className="flex min-h-12 items-center px-5 text-primary-text transition-colors hover:bg-elevated hover:text-primary-accent"
             >
               {link.label}
             </a>
           ))}
         </div>
-        {/* Mobile navigation dropdown */}
-        {isOpen && (
-          <div className="absolute left-0 top-full z-50 flex w-full flex-col border-t border-white/10 bg-card-bg px-8 py-6 text-sm shadow-xl md:hidden">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="flex w-full items-center justify-center px-6 py-3 text-primary-text transition-colors hover:bg-elevated hover:text-primary-accent"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        )}
-      </nav>
-    </>
+      )}
+    </nav>
   );
 }

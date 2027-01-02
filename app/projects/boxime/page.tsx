@@ -3,6 +3,7 @@ import Link from "next/link";
 import ScreenshotCarousel from "./ScreenshotCarousel";
 
 const projectUrl = "https://boxime-anime-api-search-app.onrender.com";
+const repositoryUrl = "https://github.com/oyoo-Bracks/Boxime---Anime-API-Search-App";
 
 const technologies = [
   "React",
@@ -139,15 +140,24 @@ export default function BoximePage() {
             ))}
           </div>
 
-          {/* Live Website */}
-          <div className="mt-8">
+          {/* Project Actions */}
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={projectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary-accent px-6 py-3 font-semibold text-main-bg transition-all duration-300 hover:-translate-y-1 hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary-accent px-6 py-3 font-semibold text-main-bg transition-all duration-300 motion-reduce:transition-none hover:-translate-y-1 hover:brightness-110 motion-reduce:hover:transform-none"
             >
               Visit Live Website
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-primary-accent px-6 py-3 font-semibold text-primary-accent transition-all duration-300 motion-reduce:transition-none hover:bg-primary-accent hover:text-main-bg"
+            >
+              View Portfolio Source
               <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -216,12 +226,8 @@ export default function BoximePage() {
             {features.map((feature) => (
               <article
                 key={feature.number}
-                className="rounded-2xl border border-border-color bg-card-bg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary-accent"
+                className="rounded-2xl border border-border-color bg-card-bg p-6 transition-all duration-300 motion-reduce:transition-none hover:-translate-y-1 hover:border-primary-accent motion-reduce:hover:transform-none"
               >
-                <span className="mb-8 block text-sm font-semibold text-primary-accent">
-                  {feature.number}
-                </span>
-
                 <h3 className="mb-3 text-xl font-semibold">
                   {feature.title}
                 </h3>
@@ -246,12 +252,15 @@ export default function BoximePage() {
             </h2>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {architecture.map((item) => (
-              <article
+          <ol className="grid border-y border-border-color md:grid-cols-4">
+            {architecture.map((item, index) => (
+              <li
                 key={item.name}
-                className="rounded-2xl border border-border-color bg-card-bg p-6"
+                className="relative border-b border-border-color px-0 py-6 last:border-b-0 md:border-b-0 md:border-r md:px-5 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
               >
+                <span className="mb-5 block text-xs font-semibold text-primary-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <h3 className="mb-2 text-xl font-semibold">{item.name}</h3>
 
                 <p className="mb-4 text-sm font-medium text-primary-accent">
@@ -261,9 +270,9 @@ export default function BoximePage() {
                 <p className="text-sm leading-relaxed text-secondary-text">
                   {item.description}
                 </p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         {/* Technical Highlights */}

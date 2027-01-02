@@ -11,54 +11,41 @@ export default function Home() {
     <main className="min-h-screen bg-main-bg">
       <Navbar />
 
-      {/* Hero Section */}
       <section
         id="home"
-        className="relative flex min-h-[85vh] flex-col items-center justify-center overflow-hidden px-6 py-20 text-center"
+        className="mx-auto grid min-h-[70svh] max-w-6xl items-center justify-items-center gap-10 px-6 py-20 text-center md:py-28"
       >
-        {/* Decorative Background Elements */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-accent/10 blur-[100px]" />
-
-        <div className="relative z-10">
-          <p className="mb-5 text-sm font-semibold tracking-[0.25em] text-primary-accent">
-            COMPUTER ENGINEERING TECHNOLOGY GRADUATE
+        <div className="w-full">
+          <p className="mb-6 text-sm font-medium text-primary-accent">
+            Computer Engineering Technology graduate
           </p>
 
-          <h1 className="text-5xl font-bold leading-tight tracking-tight text-primary-text sm:text-6xl md:text-7xl">
-            Building Ideas
-            <br />
-            Into{" "}
-            <span className="text-primary-accent">
-              Digital Experiences.
-            </span>
+          <h1 className="mx-auto max-w-4xl text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-primary-text sm:text-6xl lg:text-7xl">
+            Hi, I&apos;m Lacerna.
           </h1>
+        </div>
 
-          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-secondary-text md:text-lg">
+        <div className="w-full max-w-lg">
+          <p className="text-base leading-relaxed text-secondary-text md:text-lg">
             I build web applications, explore new technologies, and
             turn ideas into functional digital solutions through
             development and creativity.
           </p>
 
-          <div className="mt-10 flex w-full flex-col justify-center gap-4 sm:w-auto sm:flex-row">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
             <a
               href="#projects"
-              className="w-full rounded-lg bg-primary-accent px-7 py-3.5 text-center font-semibold text-main-bg transition-all duration-300 hover:-translate-y-1 hover:brightness-110 sm:w-auto"
+              className="inline-flex min-h-12 items-center rounded-xl bg-primary-accent px-5 font-semibold text-main-bg transition-colors hover:bg-secondary-accent"
             >
               Explore My Projects
             </a>
 
             <a
               href="#contact"
-              className="w-full rounded-lg border border-tertiary-accent px-7 py-3.5 text-center font-semibold text-tertiary-accent transition-all duration-300 hover:-translate-y-1 hover:bg-tertiary-accent hover:text-main-bg sm:w-auto"
+              className="inline-flex min-h-12 items-center rounded-lg px-3 font-medium text-primary-accent underline decoration-border-color underline-offset-8 transition-colors hover:bg-card-bg hover:text-secondary-accent"
             >
               Get In Touch
             </a>
-          </div>
-
-          <div className="mt-16 flex items-center justify-center gap-3 text-xs tracking-widest text-secondary-text">
-            <span className="h-px w-8 bg-tertiary-accent/60" />
-            SCROLL TO EXPLORE
-            <span className="h-px w-8 bg-tertiary-accent/60" />
           </div>
         </div>
       </section>
