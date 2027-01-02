@@ -10,6 +10,7 @@ type Project = {
   href: string;
   image: string;
   imageAlt: string;
+  imageAspectRatio: number;
 };
 
 const featuredProjects: Project[] = [
@@ -24,6 +25,7 @@ const featuredProjects: Project[] = [
     image: "/images/boxime/home.png",
     imageAlt:
       "The main interface for exploring anime and navigating the application.",
+    imageAspectRatio: 1870 / 959,
   },
   {
     name: "LeadFlow",
@@ -35,6 +37,7 @@ const featuredProjects: Project[] = [
     href: "/projects/leadflow",
     image: "/images/leadflow/leadflow-frontend.png",
     imageAlt: "Frontend interface for the LeadFlow application.",
+    imageAspectRatio: 1847 / 973,
   },
 ];
 
@@ -50,6 +53,7 @@ const noFrameworkProjects: Project[] = [
     image: "/images/expense-tracker/home.png",
     imageAlt:
       "Overview of the Expense Tracker, displaying budget summaries and expense information.",
+    imageAspectRatio: 1874 / 968,
   },
   {
     name: "No Framework Todo List App",
@@ -61,6 +65,7 @@ const noFrameworkProjects: Project[] = [
     href: "/projects/todo-list",
     image: "/images/todo-list/home.png",
     imageAlt: "The main interface for viewing and managing personal tasks.",
+    imageAspectRatio: 1872 / 968,
   },
 ];
 
@@ -81,7 +86,8 @@ function ProjectShowcase({
     >
       <Link
         href={project.href}
-        className={`group relative block aspect-[16/10] overflow-hidden border border-border-color bg-card-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring ${
+        style={{ aspectRatio: project.imageAspectRatio }}
+        className={`relative block overflow-hidden rounded-2xl border border-border-color bg-card-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring ${
           reverse ? "md:order-2" : ""
         }`}
       >
@@ -90,7 +96,7 @@ function ProjectShowcase({
           alt={project.imageAlt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
+          className="rounded-2xl object-contain"
         />
       </Link>
 

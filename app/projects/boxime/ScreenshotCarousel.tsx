@@ -10,29 +10,39 @@ const screenshots = [
     title: "Home Page",
     caption:
       "The main interface for exploring anime and navigating the application.",
+    width: 1870,
+    height: 959,
   },
   {
     src: "/images/boxime/home2.png",
     title: "Home - Search and Filter",
     caption:
       "Browse and discover anime using information retrieved from the AniList GraphQL API.",
+    width: 1869,
+    height: 965,
   },
   {
     src: "/images/boxime/watchlistPage.png",
     title: "Watchlist Page",
     caption:
       "Watchlist page where users can view and manage their saved anime lists.",
+    width: 1871,
+    height: 962,
   },
   {
     src: "/images/boxime/watchlistPageAnilistMode.png",
     title: "Watchlist Page - AniList Mode",
     caption:
       "AniList Mode of the watchlist page where users can search and add anime to their watchlists.",
+    width: 1867,
+    height: 964,
   },
   {
     src: "/images/boxime/modal.png",
     title: "Adding Anime to Watchlist",
     caption: "Modal for adding anime to the user's watchlist.",
+    width: 1867,
+    height: 961,
   },
 ];
 
@@ -140,7 +150,7 @@ export default function ScreenshotCarousel() {
 
   return (
     <>
-      <div className="boxime-screenshot-section w-full">
+      <div className="screenshot-carousel boxime-screenshot-section w-full">
         {/* Screenshot Carousel */}
         <div className="boxime-screenshot-carousel relative w-full">
           <div className="mb-3 flex items-center justify-between gap-4">
@@ -175,18 +185,19 @@ export default function ScreenshotCarousel() {
                     setSelectedScreenshot(screenshot);
                   }}
                   aria-label={`View full screenshot: ${screenshot.title}`}
-                  className="boxime-screenshot-trigger group block w-full cursor-zoom-in text-left"
+                  className="screenshot-carousel-preview-trigger boxime-screenshot-trigger group block w-full cursor-zoom-in text-left"
                 >
-                  <div className="boxime-screenshot-preview relative flex aspect-16/10 w-full items-center justify-center overflow-hidden rounded-2xl">
-                    <div className="boxime-screenshot-image-wrapper relative inline-flex h-full w-fit max-w-full items-center justify-center">
-                      <Image
-                        src={screenshot.src}
-                        alt={screenshot.title}
-                        width={1600}
-                        height={1000}
-                        className="boxime-screenshot-image h-full max-h-full w-auto max-w-full rounded-2xl border border-border-color object-contain transition-transform duration-300 motion-reduce:transform-none motion-reduce:transition-none group-hover:scale-[1.03]"
-                      />
-                    </div>
+                  <div
+                    className="screenshot-carousel-preview-frame boxime-screenshot-preview relative w-full overflow-hidden rounded-2xl"
+                    style={{ aspectRatio: screenshot.width / screenshot.height }}
+                  >
+                    <Image
+                      src={screenshot.src}
+                      alt={screenshot.title}
+                      fill
+                      sizes="100vw"
+                      className="screenshot-carousel-preview-image boxime-screenshot-image rounded-2xl object-contain"
+                    />
 
                     <div className="boxime-screenshot-hover-overlay pointer-events-none absolute inset-0 flex items-center justify-center rounded-2xl bg-black/0 transition-colors duration-300 motion-reduce:transition-none group-hover:bg-black/20">
                       <span className="boxime-screenshot-hover-label rounded-full bg-black/70 px-4 py-2 text-sm font-medium text-white opacity-0 transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100">
@@ -222,7 +233,7 @@ export default function ScreenshotCarousel() {
             onClick={() => scrollCarousel("left")}
             aria-label="Previous screenshot"
             disabled={activeIndex === 0}
-            className="boxime-screenshot-prev absolute left-3 top-[calc(50%-1rem)] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all motion-reduce:transition-none motion-reduce:hover:transform-none hover:scale-105 hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-40 md:left-5 md:h-12 md:w-12"
+            className="screenshot-carousel-previous-button boxime-screenshot-prev absolute left-3 top-[calc(50%-1rem)] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all motion-reduce:transition-none motion-reduce:hover:transform-none hover:scale-105 hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-40 md:left-5 md:h-12 md:w-12"
           >
             ←
           </button>
@@ -233,7 +244,7 @@ export default function ScreenshotCarousel() {
             onClick={() => scrollCarousel("right")}
             aria-label="Next screenshot"
             disabled={activeIndex === screenshots.length - 1}
-            className="boxime-screenshot-next absolute right-3 top-[calc(50%-1rem)] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all motion-reduce:transition-none motion-reduce:hover:transform-none hover:scale-105 hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-40 md:right-5 md:h-12 md:w-12"
+            className="screenshot-carousel-next-button boxime-screenshot-next absolute right-3 top-[calc(50%-1rem)] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all motion-reduce:transition-none motion-reduce:hover:transform-none hover:scale-105 hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-40 md:right-5 md:h-12 md:w-12"
           >
             →
           </button>
@@ -244,14 +255,14 @@ export default function ScreenshotCarousel() {
       {selectedScreenshot && (
         <div
           ref={modalRef}
-          className="boxime-screenshot-modal fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#252525]/70 p-4 backdrop-blur-md md:p-8"
+          className="screenshot-viewer-overlay boxime-screenshot-modal fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 p-4 backdrop-blur-md md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={selectedScreenshot.title}
           onClick={closeModal}
         >
           <div
-            className="boxime-screenshot-modal-content relative flex h-full w-full max-w-7xl flex-col overflow-hidden"
+            className="screenshot-viewer-content boxime-screenshot-modal-content relative flex h-full w-full max-w-7xl flex-col overflow-hidden"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Modal Header */}
@@ -271,20 +282,21 @@ export default function ScreenshotCarousel() {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close full-screen screenshot"
-                className="boxime-screenshot-modal-close flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                className="screenshot-viewer-close-button boxime-screenshot-modal-close flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
               >
                 ×
               </button>
             </div>
 
             {/* Full Image */}
-            <div className="boxime-screenshot-modal-image-area relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl">
+            <div className="screenshot-viewer-image-frame boxime-screenshot-modal-image-area relative flex min-h-0 max-h-[75vh] flex-1 items-center justify-center overflow-hidden rounded-xl">
               <Image
                 src={selectedScreenshot.src}
                 alt={selectedScreenshot.title}
-                width={1920}
-                height={1200}
-                className="boxime-screenshot-modal-image max-h-full max-w-full rounded-xl border border-border-color object-contain"
+                width={selectedScreenshot.width}
+                height={selectedScreenshot.height}
+                sizes="100vw"
+                className="screenshot-viewer-image boxime-screenshot-modal-image h-auto max-h-full w-auto max-w-full object-contain"
               />
             </div>
 

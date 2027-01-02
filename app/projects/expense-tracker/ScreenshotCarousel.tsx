@@ -10,34 +10,46 @@ const screenshots = [
     title: "Main Dashboard",
     caption:
       "Overview of the Expense Tracker, displaying budget summaries and expense information.",
+    width: 1874,
+    height: 968,
   },
   {
     src: "/images/expense-tracker/add-budget.png",
     title: "Adding a New Budget",
     caption: "Manage budgets by creating new budget records.",
+    width: 1872,
+    height: 973,
   },
   {
     src: "/images/expense-tracker/add-expense.png",
     title: "Adding a New Expense",
     caption: "Create new expenses or modify existing expense information.",
+    width: 1872,
+    height: 971,
   },
   {
     src: "/images/expense-tracker/sorting-1.png",
     title: "Expense Sorting (Least expensive first)",
     caption:
       "Toggle sorting of expense records to display the least expensive transactions first.",
+    width: 1872,
+    height: 971,
   },
   {
     src: "/images/expense-tracker/sorting-2.png",
     title: "Expense Sorting (Most expensive first)",
     caption:
       "Toggle sorting of expense records to display the most expensive transactions first.",
+    width: 1870,
+    height: 971,
   },
   {
     src: "/images/expense-tracker/filtering.png",
     title: "Expense Filtering (Based on category)",
     caption:
       "Filter expense records based on selected categories to view specific types of expenses.",
+    width: 1874,
+    height: 970,
   },
 ];
 
@@ -88,12 +100,13 @@ export default function ScreenshotCarousel() {
   return (
     <>
       {/* Screenshot Carousel */}
-      <div className="w-full">
-        <div className="relative overflow-hidden rounded-2xl border border-border-color bg-card-bg">
+      <div className="screenshot-carousel w-full">
+        <div className="screenshot-carousel-preview-frame relative overflow-hidden rounded-2xl border border-border-color bg-card-bg">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="relative block aspect-video w-full cursor-zoom-in"
+            style={{ aspectRatio: currentScreenshot.width / currentScreenshot.height }}
+            className="screenshot-carousel-preview-trigger relative block w-full cursor-zoom-in"
             aria-label={`View ${currentScreenshot.title} fullscreen`}
           >
             <Image
@@ -102,7 +115,7 @@ export default function ScreenshotCarousel() {
               fill
               priority
               sizes="(max-width: 768px) 100vw, 1200px"
-              className="object-cover"
+              className="screenshot-carousel-preview-image object-contain"
             />
           </button>
 
@@ -111,7 +124,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={showPrevious}
             aria-label="Previous screenshot"
-            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
+            className="screenshot-carousel-previous-button absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
           >
             <span aria-hidden="true">‹</span>
           </button>
@@ -121,7 +134,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={showNext}
             aria-label="Next screenshot"
-            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
+            className="screenshot-carousel-next-button absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
           >
             <span aria-hidden="true">›</span>
           </button>
@@ -166,7 +179,7 @@ export default function ScreenshotCarousel() {
       {/* Fullscreen Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md md:p-8"
+          className="screenshot-viewer-overlay fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 p-4 backdrop-blur-md md:p-8"
           onClick={() => setIsModalOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -176,22 +189,23 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={() => setIsModalOpen(false)}
             aria-label="Close fullscreen viewer"
-            className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
+            className="screenshot-viewer-close-button absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20"
           >
             ×
           </button>
 
           <div
-            className="relative flex h-full w-full max-w-7xl flex-col items-center justify-center"
+            className="screenshot-viewer-content relative flex h-full w-full max-w-7xl flex-col items-center justify-center"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="relative h-[75vh] w-full">
+            <div className="screenshot-viewer-image-frame relative flex h-[75vh] w-full items-center justify-center overflow-hidden rounded-xl">
               <Image
                 src={currentScreenshot.src}
                 alt={currentScreenshot.title}
-                fill
+                width={currentScreenshot.width}
+                height={currentScreenshot.height}
                 sizes="100vw"
-                className="object-contain"
+                className="screenshot-viewer-image h-auto max-h-full w-auto max-w-full object-contain"
               />
             </div>
 

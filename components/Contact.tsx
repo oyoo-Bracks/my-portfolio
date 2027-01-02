@@ -16,7 +16,7 @@ const contacts = [
   },
   {
     label: "GitHub",
-    value: "github.com/oyoo-Bracks",
+    value: "Lacerna's GitHub profile",
     href: "https://github.com/oyoo-Bracks",
     icon: FaGithub,
   },
@@ -28,7 +28,7 @@ const contacts = [
   },
   {
     label: "Personal Website",
-    value: "oyooillust.carrd.co",
+    value: "Lacerna on Carrd",
     href: "https://oyooillust.carrd.co",
     icon: Globe,
   },
@@ -64,7 +64,7 @@ export default function Contact() {
                   : "_blank"
               }
               rel="noopener noreferrer"
-              className="group flex min-w-0 items-center justify-between gap-4 border-b border-border-color py-5"
+              className="group flex min-w-0 items-center justify-between gap-4 rounded-xl border-b border-border-color px-3 py-5 transition-colors hover:bg-card-bg"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <Icon

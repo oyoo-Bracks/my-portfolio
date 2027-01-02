@@ -23,7 +23,7 @@ export default function Navbar() {
         href="#home"
         className="site-brand text-xl font-bold text-primary-text"
       >
-        Oyoo<span className="text-primary-accent">.</span>
+        Lacerna<span className="text-primary-accent">.</span>
       </a>
 
       <div className="ml-auto hidden items-center gap-8 text-sm text-secondary-text md:flex">
@@ -52,7 +52,7 @@ export default function Navbar() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="absolute left-6 right-6 top-full z-50 flex flex-col border-t border-border-color bg-card-bg py-3 text-sm shadow-xl md:hidden"
+          className="absolute left-6 right-6 top-full z-50 flex flex-col rounded-b-xl border-t border-border-color bg-card-bg py-3 text-sm shadow-xl md:hidden"
         >
           {navLinks.map((link) => (
             <a

@@ -9,40 +9,54 @@ const screenshots = [
     src: "/images/leadflow/leadflow-frontend.png",
     title: "LeadFlow Frontend Interface",
     caption: "Frontend interface for the LeadFlow application.",
+    width: 1847,
+    height: 973,
   },
   {
     src: "/images/leadflow/leadflow-inquiry-field.png",
     title: "Lead Inquiry Field",
     caption: "The field where users can submit their lead inquiries.",
+    width: 1854,
+    height: 959,
   },
   {
     src: "/images/leadflow/leadflow-inquiry-receipt.png",
     title: "Inquiry Receipt",
     caption: "A confirmation of the submitted lead inquiry.",
+    width: 1850,
+    height: 970,
   },
   {
     src: "/images/leadflow/leadflow-n8n-lead-intake.png",
     title: "Lead Intake Workflow in n8n",
     caption:
       "The n8n workflow that handles incoming lead inquiries, processes them, and sends confirmation emails.",
+    width: 1679,
+    height: 910,
   },
   {
     src: "/images/leadflow/leadflow-n8n-follow-up.png",
     title: "Follow-up Workflow in n8n",
     caption:
       "The n8n workflow that handles scheduled follow-up emails to leads.",
+    width: 1872,
+    height: 975,
   },
   {
     src: "/images/leadflow/leadflow-n8n-lead-status-management.png",
     title: "Lead Status Management Workflow in n8n",
     caption:
       "The n8n workflow that manages and updates the status of each lead.",
+    width: 1688,
+    height: 922,
   },
   {
     src: "/images/leadflow/leadflow-n8n-error-monitoring.png",
     title: "Error Monitoring Workflow in n8n",
     caption:
       "The n8n workflow that monitors and logs errors in the automation process and sends email notification to the internal team.",
+    width: 1686,
+    height: 927,
   },
 ];
 
@@ -100,7 +114,7 @@ export default function ScreenshotCarousel() {
 
   return (
     <>
-      <div className="w-full">
+      <div className="screenshot-carousel w-full">
         {/* Screenshot Carousel */}
         <div className="relative w-full">
           <div
@@ -116,15 +130,18 @@ export default function ScreenshotCarousel() {
                   type="button"
                   onClick={() => setSelectedScreenshot(screenshot)}
                   aria-label={`View full screenshot: ${screenshot.title}`}
-                  className="group block w-full cursor-zoom-in text-left"
+                  className="screenshot-carousel-preview-trigger group block w-full cursor-zoom-in text-left"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-color bg-card-bg">
+                  <div
+                    className="screenshot-carousel-preview-frame relative w-full overflow-hidden rounded-2xl border border-border-color bg-card-bg"
+                    style={{ aspectRatio: screenshot.width / screenshot.height }}
+                  >
                     <Image
                       src={screenshot.src}
                       alt={screenshot.title}
                       fill
                       sizes="100vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="screenshot-carousel-preview-image object-contain"
                     />
 
                     <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/20">
@@ -151,7 +168,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={() => scrollCarousel("left")}
             aria-label="Previous screenshot"
-            className="absolute left-3 top-[calc((100%-4rem)/2)] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-black/80 md:left-5 md:h-12 md:w-12"
+            className="screenshot-carousel-previous-button absolute left-3 top-[calc((100%-4rem)/2)] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-black/80 md:left-5 md:h-12 md:w-12"
           >
             ←
           </button>
@@ -161,7 +178,7 @@ export default function ScreenshotCarousel() {
             type="button"
             onClick={() => scrollCarousel("right")}
             aria-label="Next screenshot"
-            className="absolute right-3 top-[calc((100%-4rem)/2)] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-black/80 md:right-5 md:h-12 md:w-12"
+            className="screenshot-carousel-next-button absolute right-3 top-[calc((100%-4rem)/2)] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/60 text-xl text-white shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-black/80 md:right-5 md:h-12 md:w-12"
           >
             →
           </button>
@@ -176,14 +193,14 @@ export default function ScreenshotCarousel() {
       {/* Full-Screen Screenshot Modal */}
       {selectedScreenshot && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 p-4 backdrop-blur-md md:p-8"
+          className="screenshot-viewer-overlay fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black/75 p-4 backdrop-blur-md md:p-8"
           role="dialog"
           aria-modal="true"
           aria-label={selectedScreenshot.title}
           onClick={() => setSelectedScreenshot(null)}
         >
           <div
-            className="relative flex h-full w-full max-w-7xl flex-col overflow-hidden"
+            className="screenshot-viewer-content relative flex h-full w-full max-w-7xl flex-col overflow-hidden"
             onClick={(event) => event.stopPropagation()}
           >
             {/* Modal Header */}
@@ -202,20 +219,21 @@ export default function ScreenshotCarousel() {
                 type="button"
                 onClick={() => setSelectedScreenshot(null)}
                 aria-label="Close full-screen screenshot"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl text-white transition-colors hover:bg-white/20"
+                className="screenshot-viewer-close-button flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-xl text-white transition-colors hover:bg-white/20"
               >
                 ×
               </button>
             </div>
 
             {/* Full Image */}
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-black/20">
+            <div className="screenshot-viewer-image-frame relative flex min-h-0 max-h-[75vh] flex-1 items-center justify-center overflow-hidden rounded-xl">
               <Image
                 src={selectedScreenshot.src}
                 alt={selectedScreenshot.title}
-                fill
+                width={selectedScreenshot.width}
+                height={selectedScreenshot.height}
                 sizes="100vw"
-                className="object-contain"
+                className="screenshot-viewer-image h-auto max-h-full w-auto max-w-full object-contain"
               />
             </div>
 

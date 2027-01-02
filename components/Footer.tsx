@@ -15,7 +15,7 @@ export default function Footer() {
           <Suspense fallback={null}>
             <CurrentYear />
           </Suspense>{" "}
-          Oyoo. All rights reserved.
+          Lacerna. All rights reserved.
         </p>
 
         <a

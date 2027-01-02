@@ -36,21 +36,25 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mx-auto w-full max-w-md md:ml-auto">
-          <div className="relative aspect-[4/5] overflow-hidden border border-border-color bg-card-bg">
+        <div className="flex items-center justify-center gap-5 md:justify-end">
+          <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border border-border-color bg-card-bg">
             <Image
               src="/images/profile.jpg"
               alt="My profile photo"
               fill
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="object-cover"
+              sizes="128px"
+              className="object-contain"
             />
           </div>
 
-          <p className="mt-4 text-lg font-medium text-primary-text">
-            Creativity meets technology
-          </p>
-          <p className="mt-1 text-sm text-secondary-text">Code, design, ideas</p>
+          <div>
+            <p className="text-lg font-medium text-primary-text">
+              Creativity meets technology
+            </p>
+            <p className="mt-1 text-sm text-secondary-text">
+              Code, design, ideas
+            </p>
+          </div>
         </div>
       </div>
     </section>
