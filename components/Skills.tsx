@@ -26,43 +26,36 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-6xl px-6 py-16 md:py-24"
+      className="mx-auto max-w-6xl border-t border-border-color px-6 py-20 md:py-28"
     >
-      <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
-          WHAT I WORK WITH
-        </p>
-
-        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold tracking-tight text-primary-text md:text-4xl">
           Skills & Technologies
         </h2>
 
-        <p className="mt-4 max-w-xl text-secondary-text">
+        <p className="mt-4 max-w-2xl leading-relaxed text-secondary-text">
           {`Technologies and tools I've worked with through projects,
           experimentation, and continuous learning.`}
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="border-t border-border-color">
         {skillGroups.map((group) => (
           <div
             key={group.category}
-            className="rounded-2xl border border-secondary-accent bg-card-bg p-6"
+            className="grid gap-3 border-b border-border-color py-5 md:grid-cols-[15rem_1fr] md:gap-8"
           >
-            <h3 className="mb-5 text-lg font-semibold text-primary-text">
+            <h3 className="text-sm font-medium text-secondary-text">
               {group.category}
             </h3>
 
-            <div className="flex flex-wrap gap-3">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2">
               {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-lg border border-secondary-accent bg-elevated px-4 py-2 text-sm text-secondary-accent"
-                >
+                <li key={skill} className="text-sm text-primary-text">
                   {skill}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>

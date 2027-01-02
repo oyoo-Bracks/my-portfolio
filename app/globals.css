@@ -8,28 +8,36 @@
 html[data-theme="primary"] {
   color-scheme: dark;
 
-  /* Main colors */
-  --main-bg: #0F1C38;
-  --card-bg: #0B4352;
-  --elevated: #155563;
-
-  /* Accent colors */
-  --primary-accent: #157A7A;
-  --secondary-accent: #FA932C;
-
-  /* Text colors */
-  --primary-text: #F2F5F4;
-  --secondary-text: #B8C8CB;
-
-  /* Supporting colors */
-  --tertiary-accent: #6FA6A5;
-  --border-color: #285363;
-  --muted-bg: #152B46;
+  --background: #0F1C38;
+  --surface: #0B4352;
+  --surface-elevated: #155563;
+  --text-primary: #F2F5F4;
+  --text-secondary: #B8C8CB;
+  --accent: #157A7A;
+  --accent-secondary: #FA932C;
+  --accent-tertiary: #6FA6A5;
+  --border: #285363;
+  --focus: #6FA6A5;
+  --disabled-surface: #152B46;
+  --disabled-text: #B8C8CB;
+  --disabled-border: #285363;
 
   /* Scrollbar */
   --scrollbar-track: #0F1C38;
   --scrollbar-thumb: #157A7A;
   --scrollbar-hover: #FA932C;
+
+  /* Backwards-compatible names used by existing components */
+  --main-bg: var(--background);
+  --card-bg: var(--surface);
+  --elevated: var(--surface-elevated);
+  --primary-text: var(--text-primary);
+  --secondary-text: var(--text-secondary);
+  --primary-accent: var(--accent);
+  --secondary-accent: var(--accent-secondary);
+  --tertiary-accent: var(--accent-tertiary);
+  --border-color: var(--border);
+  --muted-bg: var(--disabled-surface);
 }
 
 /* ========================================
@@ -39,28 +47,36 @@ html[data-theme="primary"] {
 html[data-theme="alternative"] {
   color-scheme: dark;
 
-  /* Main colors */
-  --main-bg: #202734;
-  --card-bg: #36415A;
-  --elevated: #46536B;
-
-  /* Accent colors */
-  --primary-accent: #B7D894;
-  --secondary-accent: #E0F8C7;
-
-  /* Text colors */
-  --primary-text: #F1F5EB;
-  --secondary-text: #d6e0cc;
-
-  /* Supporting colors */
-  --tertiary-accent: #9DAF89;
-  --border-color: #536078;
-  --muted-bg: #293548;
+  --background: #202734;
+  --surface: #36415A;
+  --surface-elevated: #46536B;
+  --text-primary: #F1F5EB;
+  --text-secondary: #d6e0cc;
+  --accent: #B7D894;
+  --accent-secondary: #E0F8C7;
+  --accent-tertiary: #9DAF89;
+  --border: #536078;
+  --focus: #E0F8C7;
+  --disabled-surface: #293548;
+  --disabled-text: #9DAF89;
+  --disabled-border: #536078;
 
   /* Scrollbar */
   --scrollbar-track: #202734;
   --scrollbar-thumb: #B7D894;
   --scrollbar-hover: #E0F8C7;
+
+  /* Backwards-compatible names used by existing components */
+  --main-bg: var(--background);
+  --card-bg: var(--surface);
+  --elevated: var(--surface-elevated);
+  --primary-text: var(--text-primary);
+  --secondary-text: var(--text-secondary);
+  --primary-accent: var(--accent);
+  --secondary-accent: var(--accent-secondary);
+  --tertiary-accent: var(--accent-tertiary);
+  --border-color: var(--border);
+  --muted-bg: var(--disabled-surface);
 }
 
 /* ========================================
@@ -84,6 +100,10 @@ html[data-theme="alternative"] {
 
   --color-border-color: var(--border-color);
   --color-muted-bg: var(--muted-bg);
+  --color-focus-ring: var(--focus);
+  --color-disabled-bg: var(--disabled-surface);
+  --color-disabled-text: var(--disabled-text);
+  --color-disabled-border: var(--disabled-border);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -94,9 +114,14 @@ html[data-theme="alternative"] {
    ======================================== */
 
 body {
-  background: var(--main-bg);
-  color: var(--primary-text);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 /* ========================================

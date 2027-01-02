@@ -1,6 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
-const featuredProjects = [
+type Project = {
+  name: string;
+  category: string;
+  description: string;
+  technologies: string[];
+  status: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+};
+
+const featuredProjects: Project[] = [
   {
     name: "Boxime",
     category: "Full-Stack Web Application",
@@ -9,6 +21,9 @@ const featuredProjects = [
     technologies: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL"],
     status: "Completed",
     href: "/projects/boxime",
+    image: "/images/boxime/home.png",
+    imageAlt:
+      "The main interface for exploring anime and navigating the application.",
   },
   {
     name: "LeadFlow",
@@ -18,10 +33,12 @@ const featuredProjects = [
     technologies: ["n8n", "Google Sheets", "Gmail", "JavaScript"],
     status: "Completed",
     href: "/projects/leadflow",
+    image: "/images/leadflow/leadflow-frontend.png",
+    imageAlt: "Frontend interface for the LeadFlow application.",
   },
 ];
 
-const noFrameworkProjects = [
+const noFrameworkProjects: Project[] = [
   {
     name: "No Framework Budget Tracker",
     category: "Vanilla JavaScript Web Application",
@@ -30,6 +47,9 @@ const noFrameworkProjects = [
     technologies: ["HTML", "CSS", "JavaScript"],
     status: "Completed",
     href: "/projects/expense-tracker",
+    image: "/images/expense-tracker/home.png",
+    imageAlt:
+      "Overview of the Expense Tracker, displaying budget summaries and expense information.",
   },
   {
     name: "No Framework Todo List App",
@@ -39,115 +59,127 @@ const noFrameworkProjects = [
     technologies: ["HTML", "CSS", "JavaScript", "Local Storage"],
     status: "Completed",
     href: "/projects/todo-list",
+    image: "/images/todo-list/home.png",
+    imageAlt: "The main interface for viewing and managing personal tasks.",
   },
 ];
 
-function ProjectCard({
+function ProjectShowcase({
   project,
+  featured,
+  reverse,
 }: {
-  project:
-    | (typeof featuredProjects)[number]
-    | (typeof noFrameworkProjects)[number];
+  project: Project;
+  featured: boolean;
+  reverse: boolean;
 }) {
-  const card = (
+  return (
     <article
-      className={`h-full rounded-2xl border border-secondary-accent bg-card-bg p-6 transition-all duration-300 hover:border-primary-accent ${
-        "href" in project ? "cursor-pointer hover:-translate-y-1" : ""
+      className={`grid items-center gap-7 border-b border-border-color py-9 md:grid-cols-2 md:gap-12 ${
+        featured ? "md:py-14" : "md:py-10"
       }`}
     >
-      <div className="mb-6 flex items-center justify-between gap-3">
-        <span className="text-sm text-secondary-text">{project.category}</span>
+      <Link
+        href={project.href}
+        className={`group relative block aspect-[16/10] overflow-hidden border border-border-color bg-card-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring ${
+          reverse ? "md:order-2" : ""
+        }`}
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
+        />
+      </Link>
 
-        <span className="shrink-0 rounded-full border border-tertiary-accent px-3 py-1 text-xs text-tertiary-accent">
-          {project.status}
-        </span>
-      </div>
+      <div className={`min-w-0 ${reverse ? "md:order-1" : ""}`}>
+        <p className="mb-3 text-sm text-secondary-text">
+          {project.category} <span aria-hidden="true">/</span> {project.status}
+        </p>
 
-      <h3 className="mb-3 text-2xl font-semibold text-primary-text">
-        {project.name}
-      </h3>
-
-      <p className="mb-6 leading-relaxed text-secondary-text">
-        {project.description}
-      </p>
-
-      <div className="flex flex-wrap gap-2">
-        {project.technologies.map((technology) => (
-          <span
-            key={technology}
-            className="rounded-md border border-secondary-accent bg-elevated px-3 py-1 text-xs text-secondary-accent"
+        <h3
+          className={`font-semibold tracking-tight text-primary-text ${
+            featured ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"
+          }`}
+        >
+          <Link
+            href={project.href}
+            className="transition-colors hover:text-primary-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring"
           >
-            {technology}
-          </span>
-        ))}
-      </div>
+            {project.name}
+          </Link>
+        </h3>
 
-      {"href" in project && (
-        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-primary-accent">
+        <p className="mt-4 max-w-xl leading-relaxed text-secondary-text">
+          {project.description}
+        </p>
+
+        <p className="mt-5 text-sm leading-relaxed text-secondary-text">
+          {project.technologies.join(", ")}
+        </p>
+
+        <Link
+          href={project.href}
+          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-accent transition-colors hover:text-secondary-accent"
+        >
           View Project Details
           <span aria-hidden="true">→</span>
-        </div>
-      )}
+        </Link>
+      </div>
     </article>
-  );
-
-  return "href" in project ? (
-    <Link
-      href={project.href}
-      className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accent"
-    >
-      {card}
-    </Link>
-  ) : (
-    <div className="h-full">{card}</div>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-      {/* Featured Projects */}
-      <div className="mb-12">
-        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
-          MY RECENT WORK
-        </p>
-
-        <h2 className="text-3xl font-bold text-primary-text md:text-4xl">
+    <section
+      id="projects"
+      className="mx-auto max-w-6xl border-t border-border-color px-6 py-20 md:py-28"
+    >
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold tracking-tight text-primary-text md:text-4xl">
           Featured Projects
         </h2>
 
-        <p className="mt-4 max-w-xl text-secondary-text">
+        <p className="mt-4 max-w-2xl leading-relaxed text-secondary-text">
           A collection of projects where I explore development, automation, and
           creative problem-solving.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+      <div>
+        {featuredProjects.map((project, index) => (
+          <ProjectShowcase
+            key={project.name}
+            project={project}
+            featured
+            reverse={index % 2 === 1}
+          />
         ))}
       </div>
 
-      {/* No Framework Projects */}
       <div className="mb-10 mt-20">
-        <p className="mb-3 text-sm font-medium tracking-widest text-secondary-text">
-          FUNDAMENTALS & FRONTEND PRACTICE
-        </p>
-
-        <h2 className="text-2xl font-bold text-primary-text md:text-3xl">
+        <h2 className="text-2xl font-semibold tracking-tight text-primary-text md:text-3xl">
           No Framework Projects
         </h2>
 
-        <p className="mt-4 max-w-xl text-secondary-text">
+        <p className="mt-4 max-w-2xl leading-relaxed text-secondary-text">
           Smaller applications built from scratch using HTML, CSS, and
           JavaScript, focusing on core web development fundamentals without
           relying on frontend frameworks.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {noFrameworkProjects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+      <div>
+        {noFrameworkProjects.map((project, index) => (
+          <ProjectShowcase
+            key={project.name}
+            project={project}
+            featured={false}
+            reverse={index % 2 === 1}
+          />
         ))}
       </div>
     </section>
